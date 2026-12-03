@@ -153,6 +153,22 @@ export interface UiKeybindOptions {
   disabled?: Bindable<boolean>;
 }
 
+/** How big an image is, by role: the app picks the pixels. */
+export type UiImageSize = "icon" | "small" | "medium";
+
+export interface UiImageOptions {
+  /**
+   * Where the picture is: an `https:` URL, a `data:image/` URL for one bundled into the mod, or
+   * `http://localhost` while developing. The app loads nothing else, and a picture that fails takes
+   * no room -- so keep the words beside it in a `text`.
+   */
+  src: Bindable<string>;
+  /** Required: what a screen reader says instead of the picture. */
+  alt: Bindable<string>;
+  /** Defaults to `"icon"`, the size of a line of text. */
+  size?: UiImageSize;
+}
+
 export interface UiEachOptions<T> {
   /**
    * Stable identity for one item.
@@ -187,6 +203,8 @@ export interface UiBuilder {
   spacer(): UiNodeSpec;
   /** 0..1. */
   progress(value: Bindable<number>, options?: { label?: Bindable<string> }): UiNodeSpec;
+  /** A picture, such as an icon beside a name. Apps older than this have no `image`. */
+  image(options: UiImageOptions): UiNodeSpec;
   button(options: UiButtonOptions): UiNodeSpec;
   toggle(options: UiToggleOptions): UiNodeSpec;
   input(options: UiInputOptions): UiNodeSpec;

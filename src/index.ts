@@ -86,6 +86,8 @@ export type {
   UiColOptions,
   UiEachOptions,
   UiGap,
+  UiImageOptions,
+  UiImageSize,
   UiInputOptions,
   UiKeybindOptions,
   UiNodeSpec,
