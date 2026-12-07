@@ -121,9 +121,13 @@ export const CONTROL_ACTIONS: readonly ControlAction[] = [
 ];
 
 /**
- * What the player bound each action to
+ * What the player bound each action to. `custom`: the actions the player added for keys beyond
+ * these seven -- `key` is the key the game reads, `bindings` what presses it; absent on hosts that
+ * predate them.
  */
-export type HostControls = Readonly<Record<ControlAction, readonly string[]>>;
+export type HostControls = Readonly<Record<ControlAction, readonly string[]>> & {
+  readonly custom?: readonly { readonly key: string; readonly bindings: readonly string[] }[];
+};
 
 /**
  * Whether a binding is a controller input rather than a key.
